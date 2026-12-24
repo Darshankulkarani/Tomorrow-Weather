@@ -14,7 +14,7 @@ app.use(express.static("public"));
 app.set("view engine", "ejs");
 
 // Set the port number
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 // Home route
 
