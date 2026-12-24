@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomorrow Weather</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Tomorrow Weather</h1>
+    <p>Find out what the weather will be like tomorrow.</p>
+    <form action="/" method="GET">
+    <input
+    type="text"
+    name="city"
+    placeholder="Enter your City Name"
+    value="<%= city || '' %>"
+    required
+>
+    <button type="submit">search</button>
+</form>
+<% if (error) {%>
+<p class="error"><%= error %></p>
+<%}%>
+<% if (weather) { %>
+
+    <h2>Tomorrow's Weather in <%= weather.city %></h2>
+
+    <h3><%= weather.description %></h3>
+    <img
+    src="https://openweathermap.org/img/wn/<%= weather.icon %>@2x.png"
+    alt="<%= weather.description %>"
+>
+
+    <p>Maximum Temperature: <%= weather.maxTemp %> °C</p>
+
+    <p>Minimum Temperature: <%= weather.minTemp %> °C</p>
+
+    <p>Feels Like: <%= weather.feelsLike %> °C</p>
+
+    <p>Humidity: <%= weather.humidity %>%</p>
+
+<p>Highest 3-hour Rain Probability: <%= weather.rainProbability %>%</p>
+
+    <p>Wind Speed: <%= weather.windSpeed %> m/s</p>
+
+<% } %>
+
+</div>
+</body>
+</html>
